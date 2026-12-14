@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" class="gated">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>圣诞快乐 · 星光圣诞树</title>
+    <meta name="description" content="由万点星光汇聚而成的圣诞树，滚动开启一场星夜旅程。" />
+    <meta property="og:title" content="圣诞快乐 · 星光圣诞树" />
+    <meta property="og:description" content="由万点星光汇聚而成的圣诞树，滚动开启一场星夜旅程。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="overlay">
+      <header class="topbar">
+        <span class="brand" data-copy="brand">MERRY&nbsp;CHRISTMAS</span>
+        <span class="brand-sub" data-copy="brandSub">A NIGHT OF STARS</span>
+      </header>
+
+      <div class="hero" data-ui="title">
+        <p class="overline" data-copy="heroOverline">MERRY CHRISTMAS</p>
+        <h1 data-copy="heroTitle">圣诞快乐</h1>
+        <p class="sub" data-copy="heroSub">愿星光为你点亮这一夜</p>
+      </div>
+
+      <aside class="caption" data-ui="caption">
+        <p data-copy="orbitCaption">与星光环绕<br />向新的一年许愿</p>
+      </aside>
+
+      <div class="finale" data-ui="card">
+        <p class="finale-poem" data-copy="endPoem">今夜星光为你而落<br />愿你所愿 皆如星而至</p>
+        <span class="finale-rule" aria-hidden="true"></span>
+        <p class="finale-sign" data-copy="endSign">MERRY CHRISTMAS &amp; HAPPY NEW YEAR</p>
+        <button id="replay" type="button">
+          <i class="btn-star" aria-hidden="true">✦</i>
+          <span data-copy="replayText">再赏一次星夜</span>
+          <i class="btn-star" aria-hidden="true">✦</i>
+        </button>
+      </div>
+
+      <button id="musicBtn" type="button" aria-label="开启或关闭背景音乐" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V6l10-2v12" />
+          <circle cx="6.5" cy="18" r="2.5" />
+          <circle cx="16.5" cy="16" r="2.5" />
+        </svg>
+      </button>
+
+      <div class="progress" aria-hidden="true"><i data-ui="progress"></i><span class="progress-head"></span></div>
+    </div>
+
+    <div id="gate">
+      <button id="gateEnter" type="button">
+        <i class="btn-star" aria-hidden="true">✦</i>
+        <span data-copy="enterBtn">开启圣诞之夜</span>
+        <i class="btn-star" aria-hidden="true">✦</i>
+      </button>
+    </div>
+
+    <div id="track"></div>
+
+    <div id="loader">
+      <p>正在点亮星光<em class="dots"><i>.</i><i>.</i><i>.</i></em></p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

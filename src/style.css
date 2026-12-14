@@ -1,0 +1,502 @@
+:root {
+  --bg: #050816;
+  --ink: #eef2ff;
+  --ink-dim: rgba(214, 224, 255, 0.62);
+  --gold: #ffd166;
+  --font-en: 'Poppins', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-display: 'Playfair Display', 'Songti SC', Georgia, 'Times New Roman', serif;
+  --font-cn: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-cn);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+#track {
+  height: 500vh;
+  pointer-events: none;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  left: clamp(20px, 4vw, 56px);
+  right: clamp(20px, 4vw, 56px);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-en);
+}
+
+.brand {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  color: rgba(230, 238, 255, 0.78);
+}
+
+.brand-sub {
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: rgba(224, 232, 255, 0.48);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  will-change: opacity, transform;
+}
+
+/* 贺卡式的艺术字：衬线斜体 + 收紧的字距。
+   斜体本身自带倾斜，字距再按原来 0.62em 拉开会把每个字拆散，所以要收窄 */
+.overline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  color: rgba(255, 226, 163, 0.92);
+  margin: 0 0 14px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-cn);
+  font-size: clamp(44px, 7.2vw, 92px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  background: linear-gradient(180deg, #ffffff 0%, #c8d6ff 55%, #8fa8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 34px rgba(130, 160, 255, 0.45));
+}
+
+.hero .sub {
+  margin: 22px 0 0;
+  font-size: clamp(12px, 1.4vw, 15px);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+/* ---------- orbit caption ---------- */
+.caption {
+  position: absolute;
+  right: clamp(72px, 9vw, 128px);
+  top: 50%;
+  transform: translateY(-50%);
+  will-change: opacity;
+}
+
+.caption p {
+  margin: 0;
+  writing-mode: vertical-rl;
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 2.3;
+  letter-spacing: 0.42em;
+  color: rgba(214, 224, 255, 0.55);
+}
+
+/* ---------- finale ---------- */
+.finale {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(64px, 13vh, 150px);
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 48px));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* 终章星尘非常亮，诗句直接压上去会糊。用一层看不到边缘的暗色柔光托底 */
+.finale::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168%;
+  height: 260%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(4, 7, 20, 0.66) 0%,
+    rgba(4, 7, 20, 0.44) 40%,
+    rgba(4, 7, 20, 0) 72%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.finale-poem {
+  margin: 0;
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-weight: 300;
+  line-height: 2.5;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  white-space: pre-line;
+  color: rgba(242, 246, 255, 0.94);
+  text-shadow: 0 0 32px rgba(140, 170, 255, 0.4), 0 0 10px rgba(255, 224, 160, 0.15);
+}
+
+.finale-rule {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: 20px auto 16px;
+  background: linear-gradient(90deg, transparent, rgba(255, 209, 118, 0.65), transparent);
+}
+
+/* 终章落款跟首屏用同一套艺术字，前后呼应 */
+.finale-sign {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  color: rgba(224, 232, 255, 0.58);
+}
+
+/* 入口按钮与「再赏一次」共用一套样式：素下划线文字 + 两侧闪烁的星星 */
+#gateEnter,
+#replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: var(--font-cn);
+  color: rgba(255, 224, 160, 0.78);
+  transition: color 0.3s;
+}
+
+#gateEnter > span,
+#replay > span {
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  text-decoration: underline;
+  text-underline-offset: 10px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(255, 209, 118, 0.28);
+  transition: text-decoration-color 0.3s;
+}
+
+#gateEnter > span {
+  font-size: 18px;
+}
+
+#replay > span {
+  font-size: 17px;
+}
+
+#gateEnter:hover,
+#replay:hover {
+  color: rgba(255, 240, 200, 1);
+}
+
+#gateEnter:hover > span,
+#replay:hover > span {
+  text-decoration-color: rgba(255, 209, 118, 0.7);
+}
+
+#gateEnter:hover .btn-star,
+#replay:hover .btn-star {
+  color: rgba(255, 231, 180, 1);
+}
+
+/* 按钮两侧的星星：错开相位闪，不会齐刷刷一起亮 */
+.btn-star {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(255, 216, 140, 0.9);
+  text-indent: 0;
+  text-shadow: 0 0 9px rgba(255, 198, 108, 0.7), 0 0 18px rgba(255, 176, 80, 0.32);
+  will-change: opacity, transform;
+  animation: btnTwinkle 2.6s ease-in-out infinite;
+}
+
+.btn-star:last-child {
+  font-size: 12px;
+  animation-delay: 1.3s;
+}
+
+@keyframes btnTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.72);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+}
+
+/* ---------- music button ---------- */
+#musicBtn {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(214, 224, 255, 0.55);
+  background: rgba(14, 18, 44, 0.5);
+  border: 1px solid rgba(160, 180, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+#musicBtn:hover {
+  color: rgba(255, 224, 160, 0.9);
+  border-color: rgba(255, 209, 118, 0.4);
+}
+
+#musicBtn.on {
+  color: var(--gold);
+  border-color: rgba(255, 209, 118, 0.55);
+  box-shadow: 0 0 22px rgba(255, 209, 118, 0.22);
+  animation: musicPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(255, 209, 118, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 209, 118, 0.34);
+  }
+}
+
+/* ---------- progress ---------- */
+.progress {
+  --p: 0;
+  position: absolute;
+  right: clamp(20px, 4vw, 56px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 150px;
+  border-radius: 2px;
+  background: rgba(214, 224, 255, 0.1);
+}
+
+.progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 209, 118, 0.9), rgba(130, 160, 255, 0.6));
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+/* 进度条头部光点：让 2px 的细线有"正在前进"的实感 */
+.progress-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--p) * 100%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffe7b4;
+  box-shadow: 0 0 10px 2px rgba(255, 202, 110, 0.75);
+  opacity: calc(0.15 + var(--p) * 0.85);
+}
+
+/* ---------- gate ---------- */
+#gate {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(34px, env(safe-area-inset-bottom));
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+
+#gate.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+
+
+html.gated,
+html.gated body {
+  overflow: hidden;
+  height: 100%;
+}
+
+/* ---------- loader ---------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 1s ease 0.15s;
+}
+
+#loader.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loader p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: rgba(214, 224, 255, 0.5);
+}
+
+.dots i {
+  font-style: normal;
+  animation: dotBlink 1.4s infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotBlink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- debug panel ---------- */
+.debug-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 80px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  font: 10px/1.4 monospace;
+  color: #9fb4ff;
+  background: rgba(8, 10, 30, 0.7);
+  border: 1px solid rgba(160, 180, 255, 0.2);
+  border-radius: 8px;
+  pointer-events: auto;
+}
+
+.debug-panel input {
+  width: 180px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .caption,
+  .brand-sub {
+    display: none;
+  }
+
+  .finale-poem {
+    font-size: 15px;
+  }
+
+  #gateEnter,
+  #replay {
+    gap: 11px;
+    padding: 12px 6px;
+  }
+
+  #gateEnter > span {
+    font-size: 16px;
+  }
+
+  #replay > span {
+    font-size: 15px;
+  }
+
+  .btn-star {
+    font-size: 12px;
+  }
+
+  .btn-star:last-child {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots i,
+  .btn-star,
+  #musicBtn.on {
+    animation: none;
+  }
+}
